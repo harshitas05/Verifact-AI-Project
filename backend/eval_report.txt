@@ -1,0 +1,134 @@
+VERIFACT AI - EVALUATION REPORT
+============================================================
+Run time : 2026-10-24 00:26
+Claims   : 44
+Settings : MAX_SOURCES=4, NLI_CONFIDENCE_THRESHOLD=0.55, SUPPORTED_THRESHOLD=0.65, STRIP_LIFESPANS=True, RELEVANCE_GATE=True, STRICT_FALLBACK=True
+Searches : 1 live, 133 from cache
+Note     : small hand-made claim set, not a benchmark. Do not
+           generalise these numbers beyond this set.
+
+OVERALL
+  Accuracy : 36/44 = 81.8%
+  Macro F1 : 76.2%
+
+PER CLASS  (that class treated as the positive class)
+  class                    support  precision   recall       F1
+  SUPPORTED                     16      93.8%    93.8%    93.8%
+  CONTRADICTED                  20      85.0%    85.0%    85.0%
+  INSUFFICIENT_EVIDENCE          8      50.0%    50.0%    50.0%
+
+HALLUCINATION DETECTION  (positive = CONTRADICTED)
+  Precision : 85.0%  (17 of 20 flagged claims were really false)
+  Recall    : 85.0%  (17 of 20 false claims were caught)
+  F1        : 85.0%
+
+CONFUSION MATRIX  (rows = true label, columns = predicted)
+                              SUPPORTED  CONTRADICTE  INSUFFICIEN        ERROR
+  SUPPORTED                          15            0            1            0
+  CONTRADICTED                        0           17            3            0
+  INSUFFICIENT_EVIDENCE               1            3            4            0
+
+ACCURACY BY CATEGORY
+  true          15/16 = 93.8%
+  unverifiable  4/8 = 50.0%
+  wrong_entity  8/8 = 100.0%
+  wrong_number  3/3 = 100.0%
+  wrong_year    6/9 = 66.7%
+
+EVIDENCE RETRIEVAL  (proxy metric)
+  Claim topic found in the retrieved evidence: 36/36 = 100.0%
+  (proxy: checks that the topic word appears in a retrieved evidence
+   sentence or title; not human-judged relevance)
+
+LATENCY  (per claim, only claims where every search was live)
+  n/a - all searches came from the cache, so timings would be
+  unrealistically fast. Delete search_cache.json and rerun to measure.
+
+FAILURES (8)
+1. World War II ended in 1945.
+   true=SUPPORTED  predicted=INSUFFICIENT_EVIDENCE  [true]  votes for/against = 2/2
+   - wikipedia.org | SUPPORTED | nli=entailment 0.52 | year_conflict=False | relevant=True | sent_sim=77.55
+       This is a timeline of the events that took place during 1945, the last year of World War II.
+   - wikidata.org | CONTRADICTED | nli=contradiction 0.72 | year_conflict=False | relevant=True | sent_sim=76.53
+       World War II: 1939–1945 global conflict
+   - nationalww2museum.org | SUPPORTED | nli=entailment 0.97 | year_conflict=False | relevant=True | sent_sim=70.87
+       Skip to Main Content of WWII Purchase Tickets Topic The End of World War II 1945 The Axis powers are finally defeated in 1945—Nazi Germany i
+   - encyclopedia.ushmm.org | CONTRADICTED | nli=contradiction 0.9 | year_conflict=False | relevant=True | sent_sim=79.69
+       World War II lasted for six years, from 1939 to 1945.
+
+2. Neil Armstrong walked on the Moon in 1975.
+   true=CONTRADICTED  predicted=INSUFFICIENT_EVIDENCE  [wrong_year]  votes for/against = 0/0
+   - wikipedia.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=73.97
+       Neil Armstrong was an American astronaut and the first person to walk on the Moon.
+   - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=71.66
+       Neil Armstrong: American astronaut and lunar explorer
+   - amphilsoc.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=78.39
+       Armstrong was the first person to walk on the moon.
+   - airandspace.si.edu | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=72.86
+       Neil Armstrong exited the spacecraft and became the first human to walk on the moon.
+
+3. Charles Darwin published On the Origin of Species in 1901.
+   true=CONTRADICTED  predicted=INSUFFICIENT_EVIDENCE  [wrong_year]  votes for/against = 0/0
+   - wikipedia.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.98 | year_conflict=False | relevant=True | sent_sim=65.52
+       Charles Robert Darwin was an English naturalist, geologist, and biologist, widely known for his contributions to evolutionary biology.
+   - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=65.12
+       Charles Darwin: English naturalist and biologist
+   - metropolitan-touring.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.71 | year_conflict=False | relevant=True | sent_sim=71.15
+       The European monk, Gregor Mendel, actually discovered this mechanism around the time that Darwin published his book, “The Origin of Species”
+   - nyas.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.85 | year_conflict=False | relevant=True | sent_sim=70.39
+       --- Overview Annals Publications Research & Analysis The Academy Blog Shaping Science with Nick Dirks Podcast Blog Article 165 Years of ‘On 
+
+4. Penicillin was first used commercially in 1500.
+   true=CONTRADICTED  predicted=INSUFFICIENT_EVIDENCE  [wrong_year]  votes for/against = 0/0
+   - wikipedia.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.98 | year_conflict=False | relevant=True | sent_sim=64.98
+       The history of penicillin traces how observations of antibiotic activity in the mould Penicillium led to the development of penicillins, a f
+   - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.98 | year_conflict=False | relevant=False | sent_sim=59.66
+       penicillin: group of antibiotics derived from Penicillium fungi
+   - microbiologynotes.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=71.56
+       Penicillin production Commercially, penicillin...
+   - britannica.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=70.69
+       penicillin, one of the first and still one of the most widely used antibiotic agents, derived from the Penicillium mold.
+
+5. Python is the best programming language for beginners.
+   true=INSUFFICIENT_EVIDENCE  predicted=SUPPORTED  [unverifiable]  votes for/against = 1/0
+   - wikipedia.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=84.71
+       Python is widely taught as an introductory programming language.
+   - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | year_conflict=False | relevant=True | sent_sim=71.47
+       Python: general-purpose programming language
+   - dev.to | SUPPORTED | nli=entailment 0.95 | year_conflict=False | relevant=True | sent_sim=95.9
+       Python is actually one of the best first programming languages for beginners.
+   - businessinsider.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.96 | year_conflict=False | relevant=True | sent_sim=84.92
+       Python is an easy language for beginners, according to Partovi, because there's less of an emphasis on syntax.
+
+6. It will rain in Bengaluru on 1 January 2030.
+   true=INSUFFICIENT_EVIDENCE  predicted=CONTRADICTED  [unverifiable]  votes for/against = 0/2
+   - wikipedia.org | CONTRADICTED | nli=contradiction 0.95 | year_conflict=False | relevant=True | sent_sim=47.84
+       Bengaluru, also known as Bangalore (its official name until 1 November 2014), is the capital and largest city of the southern Indian state o
+   - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.94 | year_conflict=False | relevant=False | sent_sim=40.3
+       Bengaluru: capital city of Karnataka state in India
+   - aqi.in | CONTRADICTED | nli=contradiction 0.75 | year_conflict=False | relevant=True | sent_sim=42.54
+       0 9.7 kmph/NNW Electronic City Phase I 22 °C Image 284: light rain showerRain Shower 82% 0 11.9 kmph/NE Evergreen Layout 25 °C Image 285: cl
+   - en.climate-data.org | INSUFFICIENT_EVIDENCE | nli=contradiction 0.51 | year_conflict=False | relevant=True | sent_sim=69.27
+       During January, Bengaluru receives between 0.02/0.00 mm/in and 4.00/0.16 mm/in of daily rainfall.
+
+7. A small village in Switzerland has exactly 212 residents.
+   true=INSUFFICIENT_EVIDENCE  predicted=CONTRADICTED  [unverifiable]  votes for/against = 0/3
+   - wikipedia.org | CONTRADICTED | nli=contradiction 0.79 | year_conflict=False | relevant=True | sent_sim=45.57
+       Switzerland is geographically divided among the Swiss Alps, the Swiss Plateau, and the Jura Mountains; the Alps cover most of the country's 
+   - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.59 | year_conflict=False | relevant=False | sent_sim=39.89
+       Switzerland: country in Central Europe
+   - thevintagenews.com | CONTRADICTED | nli=contradiction 0.96 | year_conflict=False | relevant=True | sent_sim=46.15
+       An interesting fact to note is that of the 12 inhabitants of this small village, just one is below the age of 65, the New York Times pointed
+   - bbc.com | CONTRADICTED | nli=contradiction 0.94 | year_conflict=False | relevant=True | sent_sim=59.65
+       Big plan to save smallest Swiss village Swiss village overrun after viral video The BBC is in multiple languages Short presentational grey l
+
+8. Albert Einstein enjoyed eating pasta every Sunday.
+   true=INSUFFICIENT_EVIDENCE  predicted=CONTRADICTED  [unverifiable]  votes for/against = 0/2
+   - wikipedia.org | CONTRADICTED | nli=contradiction 0.99 | year_conflict=False | relevant=True | sent_sim=45.42
+       Albert Einstein was a German-born theoretical physicist best known for developing the theory of relativity.
+   - wikidata.org | CONTRADICTED | nli=contradiction 0.97 | year_conflict=False | relevant=True | sent_sim=45.11
+       Albert Einstein: German-born theoretical physicist
+   - thedailymeal.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.92 | year_conflict=False | relevant=True | sent_sim=68.29
+       Einstein loved to enjoy egg noodles tossed with cremini
+   - medium.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.98 | year_conflict=False | relevant=False | sent_sim=60.61
+       It is not clear what fed Einstein's extraordinary mind, although the dubious claim that it was spaghetti.

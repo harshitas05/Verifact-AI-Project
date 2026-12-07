@@ -1,0 +1,202 @@
+/* Navbar.css - navigation bar, login window and the "please log in" notice */
+
+/* ---------- navigation bar ---------- */
+
+.vf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 8%;
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.07);
+}
+
+.vf-logo {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vf-logo span {
+  color: #2563eb;
+}
+
+.vf-links {
+  display: flex;
+  gap: 34px;
+}
+
+.vf-links button {
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font-size: 17px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.vf-links button:hover {
+  color: #2563eb;
+}
+
+.vf-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vf-user {
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.vf-btn {
+  border: 1px solid #2563eb;
+  border-radius: 12px;
+  padding: 11px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.vf-btn:hover {
+  background: #1d4ed8;
+}
+
+.vf-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.vf-btn-outline {
+  background: #ffffff;
+  color: #2563eb;
+}
+
+.vf-btn-outline:hover {
+  background: #eff6ff;
+}
+
+/* ---------- login window ---------- */
+
+.vf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 16px;
+}
+
+.vf-modal {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+}
+
+.vf-modal h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.vf-modal-hint {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  font-size: 13.5px;
+  color: #1e3a8a;
+}
+
+.vf-modal label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.vf-modal input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.vf-modal input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.vf-modal-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fee2e2;
+  font-size: 13.5px;
+  color: #991b1b;
+}
+
+.vf-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ---------- "please log in" notice shown above the text box ---------- */
+
+.login-notice {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef3c7;
+  font-size: 14px;
+  color: #92400e;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 700;
+  color: #1d4ed8;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  .vf-links {
+    display: none;
+  }
+
+  .vf-nav {
+    padding: 14px 5%;
+  }
+
+  .vf-logo {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,45 @@
+claim,label,category,topic
+Alexander Fleming discovered penicillin in 1928.,SUPPORTED,true,Fleming
+The Eiffel Tower was completed in 1889.,SUPPORTED,true,Eiffel
+Marie Curie won two Nobel Prizes.,SUPPORTED,true,Curie
+Neil Armstrong walked on the Moon in 1969.,SUPPORTED,true,Armstrong
+Albert Einstein developed the theory of relativity.,SUPPORTED,true,Einstein
+Mount Everest is the highest mountain on Earth above sea level.,SUPPORTED,true,Everest
+The Berlin Wall fell in 1989.,SUPPORTED,true,Berlin
+Isaac Newton formulated the laws of motion.,SUPPORTED,true,Newton
+The Titanic sank in 1912.,SUPPORTED,true,Titanic
+Leonardo da Vinci painted the Mona Lisa.,SUPPORTED,true,Mona Lisa
+World War II ended in 1945.,SUPPORTED,true,World War
+Water boils at 100 degrees Celsius at sea level.,SUPPORTED,true,boil
+The capital of France is Paris.,SUPPORTED,true,Paris
+Mahatma Gandhi led the Salt March in 1930.,SUPPORTED,true,Gandhi
+Charles Darwin published On the Origin of Species in 1859.,SUPPORTED,true,Darwin
+The Wright brothers made the first powered flight in 1903.,SUPPORTED,true,Wright
+Alexander Fleming discovered penicillin in 1935.,CONTRADICTED,wrong_year,Fleming
+The Eiffel Tower was completed in 1925.,CONTRADICTED,wrong_year,Eiffel
+Neil Armstrong walked on the Moon in 1975.,CONTRADICTED,wrong_year,Armstrong
+The Berlin Wall fell in 1979.,CONTRADICTED,wrong_year,Berlin
+The Titanic sank in 1925.,CONTRADICTED,wrong_year,Titanic
+World War II ended in 1950.,CONTRADICTED,wrong_year,World War
+Charles Darwin published On the Origin of Species in 1901.,CONTRADICTED,wrong_year,Darwin
+The Wright brothers made the first powered flight in 1920.,CONTRADICTED,wrong_year,Wright
+Penicillin was first used commercially in 1500.,CONTRADICTED,wrong_year,penicillin
+Marie Curie discovered penicillin.,CONTRADICTED,wrong_entity,Curie
+Albert Einstein discovered penicillin.,CONTRADICTED,wrong_entity,Einstein
+Mount Everest is located in Brazil.,CONTRADICTED,wrong_entity,Everest
+Isaac Newton developed the theory of general relativity.,CONTRADICTED,wrong_entity,relativity
+Leonardo da Vinci painted The Starry Night.,CONTRADICTED,wrong_entity,Starry Night
+The capital of France is Berlin.,CONTRADICTED,wrong_entity,France
+Charles Darwin proposed the theory of relativity.,CONTRADICTED,wrong_entity,Darwin
+The Eiffel Tower is located in London.,CONTRADICTED,wrong_entity,Eiffel
+Marie Curie won five Nobel Prizes.,CONTRADICTED,wrong_number,Curie
+Water boils at 50 degrees Celsius at sea level.,CONTRADICTED,wrong_number,boil
+An adult human body has 300 bones.,CONTRADICTED,wrong_number,bone
+Chocolate ice cream tastes better than vanilla ice cream.,INSUFFICIENT_EVIDENCE,unverifiable,
+Humans will establish a permanent city on Mars by the year 2100.,INSUFFICIENT_EVIDENCE,unverifiable,
+Python is the best programming language for beginners.,INSUFFICIENT_EVIDENCE,unverifiable,
+My neighbor's dog is named Max.,INSUFFICIENT_EVIDENCE,unverifiable,
+The Mona Lisa is the most beautiful painting ever created.,INSUFFICIENT_EVIDENCE,unverifiable,
+It will rain in Bengaluru on 1 January 2030.,INSUFFICIENT_EVIDENCE,unverifiable,
+A small village in Switzerland has exactly 212 residents.,INSUFFICIENT_EVIDENCE,unverifiable,
+Albert Einstein enjoyed eating pasta every Sunday.,INSUFFICIENT_EVIDENCE,unverifiable,

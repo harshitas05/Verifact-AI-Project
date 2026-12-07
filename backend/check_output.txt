@@ -1,0 +1,98 @@
+CLAIM: The Eiffel Tower was completed in 1889.
+  RESULT: SUPPORTED
+  - wikipedia.org | SUPPORTED | nli=entailment 0.99 | sim=74.96 | year_conflict=False
+      sentence: As one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over 50 si
+  - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.98 | sim=65.21 | year_conflict=False
+      sentence: Eiffel Tower: tower located on the Champ de Mars in Paris, France
+  - toureiffel.paris | INSUFFICIENT_EVIDENCE | nli=neutral 0.76 | sim=81.1 | year_conflict=False
+      sentence: Eiffel Tower
+Eiffel Tower
+alt=
+
+# Origins and Construction of the Eiffel Tower
+
+Eiffel Tower under construction
+
+It was at the 1889 Exposition Universelle, the 
+  - history.com | SUPPORTED | nli=entailment 0.65 | sim=78.13 | year_conflict=False
+      sentence: On March 31, 1889, the Eiffel Tower is dedicated in Paris in a ceremony presided over by Gustave Eiffel, the tower’s designer, and attended by French Prime Mini
+
+CLAIM: Marie Curie won two Nobel Prizes.
+  RESULT: SUPPORTED
+  - wikipedia.org | SUPPORTED | nli=contradiction 0.42 | sim=73.07 | year_conflict=False
+      sentence: Curie was the first woman to win a Nobel Prize, the first person to win a Nobel Prize twice and the only person to win a Nobel Prize in two different scientific
+  - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.83 | sim=46.51 | year_conflict=False
+      sentence: Nobel Prizes: Linked Open Data about every Nobel Prize since 1901, including information about the Nobel Prizes, the Nobel Laureates and related documentation.
+  - earthdate.org | SUPPORTED | nli=entailment 0.93 | sim=78.97 | year_conflict=False
+      sentence: Synopsis: Marie Curie was the first woman to win a Nobel Prize and the first individual to win two Nobel Prizes.
+  - pmc.ncbi.nlm.nih.gov | SUPPORTED | nli=entailment 0.89 | sim=74.46 | year_conflict=False
+      sentence: [...] In 1911, Marie Curie received her second Nobel Prize, this time in Chemistry, for her discovery of radium and polonium and her investigation of their prop
+
+CLAIM: Neil Armstrong walked on the Moon in 1969.
+  RESULT: INSUFFICIENT_EVIDENCE
+  - wikipedia.org | CONTRADICTED | nli=contradiction 0.87 | sim=71.7 | year_conflict=False
+      sentence: Neil Armstrong (1930–2012) was an American astronaut and the first person to walk on the Moon.
+  - wikidata.org | INSUFFICIENT_EVIDENCE | nli=contradiction 0.52 | sim=68.88 | year_conflict=False
+      sentence: Neil Armstrong: American astronaut and lunar explorer (1930–2012)
+  - history.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.95 | sim=62.11 | year_conflict=False
+      sentence: EDT, American astronaut Neil Armstrong, 240,000 miles from Earth, speaks these words to more than a billion people listening at home: “That’s one small step for
+  - rmg.co.uk | SUPPORTED | nli=entailment 0.98 | sim=75.62 | year_conflict=False
+      sentence: At 02:56 GMT on 21 July 1969, American astronaut Neil Armstrong became the first person to walk on the Moon.
+
+CLAIM: Albert Einstein developed the theory of relativity.
+  RESULT: SUPPORTED
+  - wikipedia.org | SUPPORTED | nli=entailment 0.96 | sim=73.95 | year_conflict=False
+      sentence: The theory of relativity comprises two physics theories by Albert Einstein: special relativity and general relativity, proposed and published in 1905 and 1915, 
+  - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | sim=67.1 | year_conflict=False
+      sentence: Albert Einstein: German-born theoretical physicist (1879–1955)
+  - britannica.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.97 | sim=64.87 | year_conflict=False
+      sentence: Einstein instantly became world-famous.
+  - pbs.org | SUPPORTED | nli=entailment 0.69 | sim=65.28 | year_conflict=False
+      sentence: People and Discoveries
+
+Albert Einstein had described the special theory of relativity in 1905.
+
+CLAIM: The Eiffel Tower was completed in 1925.
+  RESULT: CONTRADICTED
+  - wikipedia.org | CONTRADICTED | nli=contradiction 1.0 | sim=69.3 | year_conflict=True
+      sentence: As one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over 50 si
+  - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | sim=61.66 | year_conflict=False
+      sentence: Eiffel Tower: tower located on the Champ de Mars in Paris, France
+  - structuremag.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | sim=70.24 | year_conflict=False
+      sentence: Eiffel encouraged multiple uses of the tower beyond its original entertainment purpose.
+  - dozr.com | CONTRADICTED | nli=contradiction 0.97 | sim=65.9 | year_conflict=False
+      sentence: When the Eiffel Tower opened in 1889, it became the tallest building in the world at 986 feet.
+
+CLAIM: Albert Einstein discovered penicillin.
+  RESULT: CONTRADICTED
+  - wikipedia.org | CONTRADICTED | nli=contradiction 1.0 | sim=55.12 | year_conflict=False
+      sentence: Howard Walter Florey, Baron Florey of Adelaide and Marston (; 24 September 1898 – 21 February 1968) was an Australian pharmacologist and pathologist who shared 
+  - wikidata.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.71 | sim=52.25 | year_conflict=False
+      sentence: Albert Einstein: German-born theoretical physicist (1879–1955)
+  - scribd.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.51 | sim=53.53 | year_conflict=False
+      sentence: It took further research over 10 years to isolate penicillin and begin using it to save lives.
+  - biography.com | CONTRADICTED | nli=contradiction 1.0 | sim=59.56 | year_conflict=False
+      sentence: [...] On the heels of Fleming's discovery, a team of scientists from the University of Oxford — led by Howard Florey and his co-worker, Ernst Chain — isolated a
+
+CLAIM: Neil Armstrong walked on the Moon in 1975.
+  RESULT: CONTRADICTED
+  - wikipedia.org | CONTRADICTED | nli=contradiction 0.96 | sim=67.17 | year_conflict=False
+      sentence: Neil Armstrong (1930–2012) was an American astronaut and the first person to walk on the Moon.
+  - wikidata.org | CONTRADICTED | nli=contradiction 0.94 | sim=69.05 | year_conflict=False
+      sentence: Neil Armstrong: American astronaut and lunar explorer (1930–2012)
+  - history.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.83 | sim=68.62 | year_conflict=False
+      sentence: EDT, American astronaut Neil Armstrong, 240,000 miles from Earth, speaks these words to more than a billion people listening at home: “That’s one small step for
+  - amphilsoc.org | INSUFFICIENT_EVIDENCE | nli=neutral 0.99 | sim=63.04 | year_conflict=False
+      sentence: Armstrong was the first person to walk on the moon.
+
+CLAIM: Mount Everest is located in Brazil.
+  RESULT: CONTRADICTED
+  - wikipedia.org | CONTRADICTED | nli=contradiction 0.99 | sim=56.93 | year_conflict=False
+      sentence: Mount Everest (known in Nepali as Sagarmāthā, in Sherpa as Chamolangma, and in Tibetan  as Jomolangma/Čhomolangma) is the highest mountain on Earth above sea le
+  - wikidata.org | CONTRADICTED | nli=contradiction 1.0 | sim=64.53 | year_conflict=False
+      sentence: Mount Everest: Earth's highest mountain above sea level, located in the Mahalangur Himal sub-range of the Himalayas
+  - highlandexpeditions.com | INSUFFICIENT_EVIDENCE | nli=neutral 0.79 | sim=66.63 | year_conflict=False
+      sentence: And in case you’re still wondering, where is Mount Everest located?
+  - indexadventure.com | SUPPORTED | nli=entailment 0.87 | sim=54.32 | year_conflict=False
+      sentence: |
+| Does Mount Everest border Brazil?
